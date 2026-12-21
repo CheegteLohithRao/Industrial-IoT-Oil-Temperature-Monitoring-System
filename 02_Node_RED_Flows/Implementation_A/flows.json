@@ -1,0 +1,1006 @@
+[
+    {
+        "id": "c52f0002ce74d5e0",
+        "type": "tab",
+        "label": "Node-Red Oil Temp Dashboard",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "8bb7181fbba4a4d0",
+        "type": "mqtt in",
+        "z": "c52f0002ce74d5e0",
+        "name": "Oil Temperature",
+        "topic": "factory/oil-monitor/temperature",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "b0384b7c23f3e86e",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 320,
+        "y": 540,
+        "wires": [
+            [
+                "7ad4973011721438",
+                "239b43521e294e99",
+                "a86fb77ee4454a8c"
+            ]
+        ]
+    },
+    {
+        "id": "78302c9582843b17",
+        "type": "mqtt in",
+        "z": "c52f0002ce74d5e0",
+        "name": "System Status",
+        "topic": "factory/oil-monitor/status",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "b0384b7c23f3e86e",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 310,
+        "y": 160,
+        "wires": [
+            [
+                "30b031809e72df12",
+                "c75bac8290855fbc",
+                "b950be5f61a98e46",
+                "7975882b4fd1fb0e",
+                "b95d49f674b2d137"
+            ]
+        ]
+    },
+    {
+        "id": "80de466a017cc525",
+        "type": "mqtt in",
+        "z": "c52f0002ce74d5e0",
+        "name": "Oil Alerts",
+        "topic": "factory/oil-monitor/alerts",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "b0384b7c23f3e86e",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 440,
+        "y": 820,
+        "wires": [
+            [
+                "5ed1bd8bc2038b63",
+                "2b050dc5de1a93f1",
+                "c9d6132a2c07375a"
+            ]
+        ]
+    },
+    {
+        "id": "30b031809e72df12",
+        "type": "debug",
+        "z": "c52f0002ce74d5e0",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "7ad4973011721438",
+        "type": "debug",
+        "z": "c52f0002ce74d5e0",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "5ed1bd8bc2038b63",
+        "type": "debug",
+        "z": "c52f0002ce74d5e0",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "73490dfb38c214ac",
+        "type": "ui-text",
+        "z": "c52f0002ce74d5e0",
+        "group": "8fc008f72a7b7b4a",
+        "order": 3,
+        "width": "4",
+        "height": "4",
+        "name": "System Status",
+        "label": "Operating Status",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": true,
+        "font": "Tahoma,Geneva,sans-serif",
+        "fontSize": "22",
+        "color": "#263238",
+        "wrapText": false,
+        "className": "monitor-card status-indicator",
+        "value": "payload.status",
+        "valueType": "msg",
+        "x": 860,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "239b43521e294e99",
+        "type": "ui-gauge",
+        "z": "c52f0002ce74d5e0",
+        "name": "Oil Temperature Gauge",
+        "group": "8fc008f72a7b7b4a",
+        "order": 1,
+        "value": "payload.temperature",
+        "valueType": "msg",
+        "width": "4",
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Oil Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "°C",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "Normal / Elevated",
+                "textType": "str"
+            },
+            {
+                "from": "40",
+                "color": "#ffc800",
+                "text": "Warning",
+                "textType": "str"
+            },
+            {
+                "from": "45",
+                "color": "#ea5353",
+                "text": "High / Critical",
+                "textType": "str"
+            }
+        ],
+        "min": 0,
+        "max": "50",
+        "sizeThickness": "20",
+        "sizeGap": 4,
+        "sizeKeyThickness": "10",
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "monitor-card",
+        "x": 650,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c75bac8290855fbc",
+        "type": "ui-text",
+        "z": "c52f0002ce74d5e0",
+        "group": "8fc008f72a7b7b4a",
+        "order": 2,
+        "width": "4",
+        "height": "4",
+        "name": "Temperature Rise Rate",
+        "label": "Temperature Rise Rate (°C/min)",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": true,
+        "font": "Tahoma,Geneva,sans-serif",
+        "fontSize": "22",
+        "color": "#263238",
+        "wrapText": false,
+        "className": "monitor-card",
+        "value": "payload.rise_rate",
+        "valueType": "msg",
+        "x": 570,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "15647c0c8f34040f",
+        "type": "ui-notification",
+        "z": "c52f0002ce74d5e0",
+        "ui": "96dd9ba53517d71e",
+        "position": "top right",
+        "colorDefault": false,
+        "color": "#fec90b",
+        "displayTime": "15",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Dismiss",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "showInput": false,
+        "inputType": "text",
+        "inputLabel": "",
+        "raw": false,
+        "className": "",
+        "name": "Oil Temperature Alert",
+        "x": 880,
+        "y": 880,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2b050dc5de1a93f1",
+        "type": "change",
+        "z": "c52f0002ce74d5e0",
+        "name": "Format Oil Alert",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "\"Oil Temperature Alert: \" & $string(payload.temperature) & \" °C\\nStatus: \" & payload.status & \"\\nRise rate: \" & $string(payload.rise_rate) & \" °C/min\"",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 640,
+        "y": 880,
+        "wires": [
+            [
+                "15647c0c8f34040f"
+            ]
+        ]
+    },
+    {
+        "id": "26c5559db480d14a",
+        "type": "ui-chart",
+        "z": "c52f0002ce74d5e0",
+        "group": "8fc008f72a7b7b4a",
+        "name": "Oil Temperature History",
+        "label": "Oil Temperature History",
+        "order": 4,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "timestamp",
+        "xAxisPropertyType": "msg",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Temperature (°C)",
+        "yAxisProperty": "payload.temperature",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "50",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "12",
+        "height": "6",
+        "className": "monitor-card",
+        "interpolation": "linear",
+        "x": 830,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a86fb77ee4454a8c",
+        "type": "change",
+        "z": "c52f0002ce74d5e0",
+        "name": "Add Temperature Timestamp",
+        "rules": [
+            {
+                "t": "set",
+                "p": "timestamp",
+                "pt": "msg",
+                "to": "$millis()",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 540,
+        "y": 440,
+        "wires": [
+            [
+                "26c5559db480d14a",
+                "33de53e8d7830ae4"
+            ]
+        ]
+    },
+    {
+        "id": "a7ecdbcbc41dc647",
+        "type": "sqlite",
+        "z": "c52f0002ce74d5e0",
+        "mydb": "598f50b4a6e66485",
+        "sqlquery": "fixed",
+        "sql": "SELECT *\nFROM status_history\nORDER BY id DESC\nLIMIT 10;",
+        "name": "Oil Temperature Database",
+        "x": 1450,
+        "y": 260,
+        "wires": [
+            [
+                "bef7f59967b9a1fa"
+            ]
+        ]
+    },
+    {
+        "id": "b69d5ea08771a7d6",
+        "type": "inject",
+        "z": "c52f0002ce74d5e0",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1220,
+        "y": 260,
+        "wires": [
+            [
+                "a7ecdbcbc41dc647"
+            ]
+        ]
+    },
+    {
+        "id": "bef7f59967b9a1fa",
+        "type": "debug",
+        "z": "c52f0002ce74d5e0",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1660,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "c09d19e8a5e438d7",
+        "type": "sqlite",
+        "z": "c52f0002ce74d5e0",
+        "mydb": "598f50b4a6e66485",
+        "sqlquery": "prepared",
+        "sql": "INSERT INTO temperature_history (timestamp, temperature)\nVALUES (?, ?);",
+        "name": "Insert Oil Temperature",
+        "x": 1200,
+        "y": 400,
+        "wires": [
+            [
+                "cfd8451960e47053",
+                "1ef23853c1f7dc0b"
+            ]
+        ]
+    },
+    {
+        "id": "33de53e8d7830ae4",
+        "type": "change",
+        "z": "c52f0002ce74d5e0",
+        "name": "Prepare Temperature Database Record",
+        "rules": [
+            {
+                "t": "set",
+                "p": "params",
+                "pt": "msg",
+                "to": "[$millis(), payload.temperature]",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 880,
+        "y": 400,
+        "wires": [
+            [
+                "c09d19e8a5e438d7"
+            ]
+        ]
+    },
+    {
+        "id": "cfd8451960e47053",
+        "type": "debug",
+        "z": "c52f0002ce74d5e0",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1440,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "1ef23853c1f7dc0b",
+        "type": "sqlite",
+        "z": "c52f0002ce74d5e0",
+        "mydb": "598f50b4a6e66485",
+        "sqlquery": "fixed",
+        "sql": "SELECT\n    id,\n    datetime(timestamp / 1000, 'unixepoch', 'localtime') AS time,\n    temperature AS \"Temperature (°C)\"\nFROM temperature_history\nORDER BY id DESC\nLIMIT 20",
+        "name": "Fetch Temperature History",
+        "x": 1460,
+        "y": 500,
+        "wires": [
+            [
+                "86ff7fc6f880c86a"
+            ]
+        ]
+    },
+    {
+        "id": "098825919f46f6d1",
+        "type": "inject",
+        "z": "c52f0002ce74d5e0",
+        "name": "Load Temperature History",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1150,
+        "y": 500,
+        "wires": [
+            [
+                "1ef23853c1f7dc0b"
+            ]
+        ]
+    },
+    {
+        "id": "86ff7fc6f880c86a",
+        "type": "debug",
+        "z": "c52f0002ce74d5e0",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1740,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "b950be5f61a98e46",
+        "type": "change",
+        "z": "c52f0002ce74d5e0",
+        "name": "Add Status Timestamp",
+        "rules": [
+            {
+                "t": "set",
+                "p": "timestamp",
+                "pt": "msg",
+                "to": "$millis()",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 760,
+        "y": 160,
+        "wires": [
+            [
+                "9d0e216ebd992ef2"
+            ]
+        ]
+    },
+    {
+        "id": "9d0e216ebd992ef2",
+        "type": "debug",
+        "z": "c52f0002ce74d5e0",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1040,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "1e50978142a2a596",
+        "type": "sqlite",
+        "z": "c52f0002ce74d5e0",
+        "mydb": "598f50b4a6e66485",
+        "sqlquery": "prepared",
+        "sql": "INSERT INTO status_history\n(timestamp, temperature, rise_rate, status, rapid_rise)\nVALUES (?, ?, ?, ?, ?);",
+        "name": "Insert System Status",
+        "x": 900,
+        "y": 40,
+        "wires": [
+            [
+                "38968b6a81b08553",
+                "44c1aad57fa90cb7"
+            ]
+        ]
+    },
+    {
+        "id": "7975882b4fd1fb0e",
+        "type": "change",
+        "z": "c52f0002ce74d5e0",
+        "name": "Prepare System Status Record",
+        "rules": [
+            {
+                "t": "set",
+                "p": "params",
+                "pt": "msg",
+                "to": "[     $millis(),     payload.temperature,     payload.rise_rate,     payload.status,     payload.rapid_rise ? 1 : 0 ]",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 570,
+        "y": 40,
+        "wires": [
+            [
+                "1e50978142a2a596"
+            ]
+        ]
+    },
+    {
+        "id": "38968b6a81b08553",
+        "type": "debug",
+        "z": "c52f0002ce74d5e0",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1160,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "e4f276f25829b53d",
+        "type": "ui-table",
+        "z": "c52f0002ce74d5e0",
+        "group": "8fc008f72a7b7b4a",
+        "name": "System Status History Table",
+        "label": "Historical Operating Status",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "maxrows": "20",
+        "passthru": false,
+        "autocols": true,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "monitor-card",
+        "x": 1500,
+        "y": 100,
+        "wires": [
+            [
+                "8318cb7b7fed97cc"
+            ]
+        ]
+    },
+    {
+        "id": "44c1aad57fa90cb7",
+        "type": "sqlite",
+        "z": "c52f0002ce74d5e0",
+        "mydb": "598f50b4a6e66485",
+        "sqlquery": "fixed",
+        "sql": "SELECT\n    id,\n    datetime(timestamp / 1000, 'unixepoch', 'localtime') AS time,\n    temperature AS \"Temperature (°C)\",\n    rise_rate AS \"Change Rate (°C/min)\",\n    status AS \"Operating Status\",\n    CASE rapid_rise\n        WHEN 1 THEN 'YES'\n        ELSE 'NO'\n    END AS \"Rapid Rise\"\nFROM status_history\nORDER BY id DESC\nLIMIT 20",
+        "name": "Fetch System Status History",
+        "x": 1200,
+        "y": 100,
+        "wires": [
+            [
+                "e4f276f25829b53d"
+            ]
+        ]
+    },
+    {
+        "id": "83a9a1e62142b066",
+        "type": "inject",
+        "z": "c52f0002ce74d5e0",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 900,
+        "y": 100,
+        "wires": [
+            [
+                "44c1aad57fa90cb7"
+            ]
+        ]
+    },
+    {
+        "id": "8318cb7b7fed97cc",
+        "type": "debug",
+        "z": "c52f0002ce74d5e0",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1780,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "c9d6132a2c07375a",
+        "type": "change",
+        "z": "c52f0002ce74d5e0",
+        "name": "Format Mobile Alert",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "\"INDUSTRIAL OIL TEMPERATURE ALERT\\n\" & \"Temperature: \" & $string(payload.temperature) & \" °C\\n\" & \"Status: \" & payload.status & \"\\n\" & \"Change rate: \" & $string(payload.rise_rate) & \" °C/min\\n\" & \"Rapid rise: \" & ($string(payload.rapid_rise))",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 670,
+        "y": 760,
+        "wires": [
+            [
+                "4a8827a1f68c6d4c"
+            ]
+        ]
+    },
+    {
+        "id": "4a8827a1f68c6d4c",
+        "type": "http request",
+        "z": "c52f0002ce74d5e0",
+        "name": "Send ntfy Notification",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://localhost:8085/oil-alerts",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "basic",
+        "senderr": false,
+        "headers": [],
+        "x": 980,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5b4d44a2f38b76cf",
+        "type": "ui-template",
+        "z": "c52f0002ce74d5e0",
+        "group": "",
+        "page": "fec35a5b51be067f",
+        "ui": "",
+        "name": "Oil Monitoring Dashboard Styling",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "/* Individual monitoring widget cards */\n.monitor-card {\n    border: 1px solid #263238;\n    border-radius: 10px;\n    padding: 12px;\n    box-sizing: border-box;\n    background: #ffffff;\n}\n\n/* Subtle separation between components */\n.monitor-card {\n    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);\n}\n/* Dynamic operating status colours */\n\n.status-indicator.status-normal {\n    border: 2px solid #2e9d50;\n    background: #e8f5e9;\n}\n\n.status-indicator.status-elevated {\n    border: 2px solid #8bc34a;\n    background: #f1f8e9;\n}\n\n.status-indicator.status-warning {\n    border: 2px solid #f0ad00;\n    background: #fff8e1;\n}\n\n.status-indicator.status-high {\n    border: 2px solid #e87520;\n    background: #fff0e5;\n}\n\n.status-indicator.status-critical {\n    border: 2px solid #d32f2f;\n    background: #ffebee;\n}",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "page:style",
+        "className": "",
+        "x": 920,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b95d49f674b2d137",
+        "type": "function",
+        "z": "c52f0002ce74d5e0",
+        "name": "Set Status Colour",
+        "func": "const status = String(msg.payload.status || \"\").toUpperCase();\n\nif (status.includes(\"CRITICAL\")) {\n    msg.class = \"status-critical\";\n} else if (status.includes(\"HIGH\")) {\n    msg.class = \"status-high\";\n} else if (status.includes(\"WARNING\")) {\n    msg.class = \"status-warning\";\n} else if (status.includes(\"ELEVATED\")) {\n    msg.class = \"status-elevated\";\n} else {\n    msg.class = \"status-normal\";\n}\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 200,
+        "wires": [
+            [
+                "73490dfb38c214ac"
+            ]
+        ]
+    },
+    {
+        "id": "b0384b7c23f3e86e",
+        "type": "mqtt-broker",
+        "name": "EMQX Oil Monitor",
+        "broker": "g25f10f5.ala.asia-southeast1.emqxsl.com",
+        "port": "8883",
+        "tls": "4e064a85ad99e398",
+        "clientid": "oil_monitor_nodered_client",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "8fc008f72a7b7b4a",
+        "type": "ui-group",
+        "name": "Live Monitoring",
+        "page": "fec35a5b51be067f",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "96dd9ba53517d71e",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "598f50b4a6e66485",
+        "type": "sqlitedb",
+        "db": "C:\\Industrial-IoT\\data\\oil_monitor.db",
+        "mode": "RWC"
+    },
+    {
+        "id": "fec35a5b51be067f",
+        "type": "ui-page",
+        "name": "Oil Monitoring",
+        "ui": "96dd9ba53517d71e",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "81eb811c285b4f76",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "4e064a85ad99e398",
+        "type": "tls-config",
+        "name": "EMQX TLS",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "emqxsl-ca.crt",
+        "servername": "",
+        "verifyservercert": true,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    },
+    {
+        "id": "81eb811c285b4f76",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "5f78e02aa4d1ebcc",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.39.0",
+            "node-red-node-sqlite": "2.0.1"
+        }
+    }
+]
