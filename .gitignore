@@ -1,0 +1,25 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+build/
+
+# Android / Gradle
+.gradle/
+**/local.properties
+key.properties
+**/key.properties
+*.jks
+*.keystore
+
+# IDE
+.idea/
+.vscode/
+
+# Private environment files
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+**/.cxx/
