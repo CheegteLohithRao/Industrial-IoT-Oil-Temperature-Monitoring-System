@@ -2,57 +2,68 @@
 
 ## Project Overview
 
-The Industrial IoT Oil Temperature Monitoring System is a project focused on developing an IoT-based approach for monitoring industrial oil temperature and communicating temperature data to monitoring and notification platforms.
+The Industrial IoT Oil Temperature Monitoring System is an Industrial Internet of Things (IIoT) project focused on monitoring temperature data and making it available through remote monitoring and notification platforms.
 
-The project explores ESP32-based temperature monitoring, MQTT communication, Node-RED integration and mobile-based monitoring.
+The software implementation uses ESP32-based simulation, MQTT communication, Node-RED, ThingsBoard Community Edition and a Flutter mobile application.
 
 ## Project Implementations
 
-Two software implementation approaches are considered:
+The project includes two software monitoring implementations using a common ESP32 Wokwi simulation.
 
 ### Implementation A – Node-RED with ntfy
 
-An MQTT-based monitoring approach using Node-RED for processing incoming temperature data and ntfy for delivering notifications.
+An MQTT-based monitoring implementation in which the simulated ESP32 publishes temperature telemetry to an MQTT broker. Node-RED processes the incoming data and integrates with ntfy for notification delivery.
 
 ### Implementation B – Node-RED with ThingsBoard CE and Flutter
 
-An MQTT-based monitoring approach using Node-RED, ThingsBoard Community Edition and a Flutter mobile application for monitoring temperature data.
+An MQTT-based monitoring implementation in which Node-RED processes incoming telemetry and forwards the data to ThingsBoard Community Edition. A Flutter mobile application is used for mobile-based monitoring.
 
 ## Proposed Hardware Architecture
 
-The proposed hardware architecture consists of:
+The proposed physical hardware architecture consists of:
 
-- ESP32 microcontroller-based transmitter.
+- ESP32-based transmitter.
 - PT100 temperature sensor.
 - MAX31865 RTD interface.
 - LoRa-based wireless communication.
 - ESP32-based receiver.
-- MQTT-based data communication to the monitoring system.
+- MQTT-based communication between the receiver and monitoring system.
 
-Physical hardware implementation and LoRa communication testing have not been completed.
+The physical hardware implementation and LoRa communication have not yet been completed or tested. The current software implementations use simulated ESP32 temperature data.
 
-## Repository Organisation
+## Repository Contents
 
-This repository is intended to contain the following project resources:
+The repository contains the following project resources:
 
-- Wokwi simulation files.
-- ESP32 simulation source code.
-- Node-RED flow exports.
-- MQTT configuration references.
-- ThingsBoard deployment configuration.
-- Flutter application resources.
-- Proposed hardware design drawings.
-- Software demonstration screenshots.
-- Technical project documentation.
+| Directory | Contents |
+|---|---|
+| `01_Wokwi_Simulation/` | Common ESP32 Wokwi simulation files, including source code, circuit configuration and supporting files. |
+| `02_Node_RED_Flows/Implementation_A/` | Node-RED flow export for the ntfy-based implementation. |
+| `02_Node_RED_Flows/Implementation_B/` | Node-RED flow export for the ThingsBoard CE and Flutter implementation. |
+| `04_ThingsBoard_Deployment/` | Docker Compose configuration for ThingsBoard Community Edition deployment. |
+| `05_Flutter_Application/` | Flutter application source code, assets and Android project files. |
+
+## MQTT Configuration
+
+The Wokwi simulation uses an MQTT broker hosted on EMQX Cloud for communication between the simulated ESP32 and the Node-RED workflows.
+
+For the intended physical hardware deployment, a locally hosted Mosquitto MQTT broker is planned instead of the cloud broker.
+
+Broker credentials and other private configuration values should be supplied separately and must not be committed to the public repository.
 
 ## Implementation Status
 
-The repository currently contains the initial directory and file structure.
+The software simulation and monitoring components have been developed and used in the project demonstrations.
 
-Actual source code, Node-RED flow exports, deployment configurations, application resources and supporting project artifacts will be added as they become available and are verified.
+- ESP32 temperature simulation using Wokwi.
+- MQTT telemetry communication.
+- Node-RED integration with ntfy.
+- Node-RED integration with ThingsBoard Community Edition.
+- Flutter application integration with the ThingsBoard monitoring system.
+- ThingsBoard deployment configuration using Docker Compose.
 
-The presence of a directory or placeholder file does not indicate that the corresponding implementation has been completed or tested.
+Physical sensor integration, LoRa transmitter and receiver implementation, and end-to-end physical hardware testing remain pending.
 
 ## Documentation
 
-The technical design and implementation details will be documented separately as project documentation becomes available.
+The detailed technical design and implementation documentation is maintained separately from this source-code repository.
